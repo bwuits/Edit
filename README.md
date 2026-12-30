@@ -15,6 +15,13 @@ Windows görev çubuğunu (taskbar) tamamen şeffaf, bulanık (Blur), akrilik (A
 - **Ayar kaydetme** (`%APPDATA%\EditBar\config.ini`)
 - Explorer yeniden başlatıldığında stili ve tepsi simgesini otomatik yenileme
 
+## İndirme (Hazır `.exe`)
+
+1. [Releases](https://github.com/bwuits/Edit/releases) sayfasına gidin.
+2. Son sürümden **`EditBar.exe`** dosyasını indirin.
+3. `EditBar.exe` dosyasını çalıştırın; uygulama sistem tepsisinde (sağ alt köşe) simge olarak açılır.
+4. Simgeye sağ veya sol tıklayarak mod seçebilir (**Clear**, **Blur**, **Acrylic**, **Tint**, **Normal**), **Tint Rengini Seç...** diyebilir ve **Windows ile Başlat** seçeneğini açabilirsiniz.
+
 ## Derleme (Windows)
 
 ### Seçenek 1: `build.bat`
