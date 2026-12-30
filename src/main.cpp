@@ -51,7 +51,7 @@ void AddTrayIcon(HWND hwnd) {
     g_nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     g_nid.uCallbackMessage = WM_TRAYICON;
     g_nid.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
-    wcscpy_s(g_nid.szTip, L"EditBar - Windows Şeffaf Görev Çubuğu");
+    wcscpy_s(g_nid.szTip, L"EditBar - Transparent Windows Taskbar");
     Shell_NotifyIconW(NIM_ADD, &g_nid);
 }
 
@@ -63,17 +63,17 @@ void ShowContextMenu(HWND hwnd) {
     HMENU menu = CreatePopupMenu();
     if (!menu) return;
 
-    AppendMenuW(menu, MF_STRING, IDM_MODE_NORMAL, L"Normal (Varsayılan)");
-    AppendMenuW(menu, MF_STRING, IDM_MODE_CLEAR, L"Tamamen Şeffaf (Clear)");
-    AppendMenuW(menu, MF_STRING, IDM_MODE_BLUR, L"Bulanık (Blur)");
-    AppendMenuW(menu, MF_STRING, IDM_MODE_ACRYLIC, L"Akrilik (Acrylic)");
-    AppendMenuW(menu, MF_STRING, IDM_MODE_TINT, L"Renkli Yarı Saydam (Tint)");
+    AppendMenuW(menu, MF_STRING, IDM_MODE_NORMAL, L"Normal (Default)");
+    AppendMenuW(menu, MF_STRING, IDM_MODE_CLEAR, L"Clear (Transparent)");
+    AppendMenuW(menu, MF_STRING, IDM_MODE_BLUR, L"Blur");
+    AppendMenuW(menu, MF_STRING, IDM_MODE_ACRYLIC, L"Acrylic");
+    AppendMenuW(menu, MF_STRING, IDM_MODE_TINT, L"Tint (Translucent Color)");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, IDM_PICK_TINT_COLOR, L"Tint Rengini Seç...");
+    AppendMenuW(menu, MF_STRING, IDM_PICK_TINT_COLOR, L"Pick Tint Color...");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, IDM_AUTOSTART, L"Windows ile Başlat");
+    AppendMenuW(menu, MF_STRING, IDM_AUTOSTART, L"Start with Windows");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, IDM_EXIT, L"Çıkış");
+    AppendMenuW(menu, MF_STRING, IDM_EXIT, L"Exit");
 
     UINT checkedId = IDM_MODE_CLEAR;
     switch (g_config.style.mode) {
